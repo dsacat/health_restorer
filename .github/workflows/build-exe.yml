@@ -3,7 +3,7 @@ name: Build Health Restorer EXE
 on:
   push:
     branches:
-      - 1.2.0-dev
+      - dev
     paths:
       - "HealthRestorer.ps1"
       - "SecureDeletedData.ps1"
@@ -16,7 +16,7 @@ on:
       - ".github/workflows/build-exe.yml"
   pull_request:
     branches:
-      - 1.2.0-dev
+      - dev
   workflow_dispatch:
 
 permissions:
@@ -239,7 +239,7 @@ jobs:
           git diff --cached --quiet
           if ($LASTEXITCODE -ne 0) {
               git commit -m "Build verified HealthRestorer.exe [skip ci]"
-              git push origin HEAD:1.2.0-dev
+              git push origin HEAD:dev
           }
 
       - name: Upload EXE artifact
